@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="#FAFAFA">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <!-- Section Title Bar -->
+        <TextView
+            android:id="@+id/textView2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="New Memory Entry"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="#333333"
+            android:layout_marginBottom="16dp" />
+
+        <!-- First Dropdown Picker Bar (FIXED: Height reduced to 48dp to match fields) -->
+        <Spinner
+            android:id="@+id/spinner"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginBottom="12dp" />
+
+        <!-- HIDDEN TOPIC FIELD -->
+        <EditText
+            android:id="@+id/editTopic"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:hint="Topic"
+            android:inputType="text"
+            android:visibility="gone" />
+
+        <EditText
+            android:id="@+id/editSubject"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:hint="Subject"
+            android:inputType="text"
+            android:layout_marginBottom="12dp" />
+
+        <!-- Note Entry + Mic Trigger Row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="12dp">
+
+            <EditText
+                android:id="@+id/editNote"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:hint="Note"
+                android:inputType="text" />
+
+            <!-- FIXED: Restored to match the 48dp balance of the other buttons -->
+            <ImageButton
+                android:id="@+id/imageButtonNote"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="12dp"
+                android:src="@drawable/mic"
+                android:scaleType="fitCenter"
+                android:background="?android:attr/selectableItemBackground"
+                android:padding="6dp"
+                android:contentDescription="Speech Trigger" />
+        </LinearLayout>
+
+        <!-- Extra Entry + Mic Trigger Row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="12dp">
+
+            <EditText
+                android:id="@+id/editXtra"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:hint="Extra"
+                android:inputType="text" />
+
+            <ImageButton
+                android:id="@+id/imageButtonXtra"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="12dp"
+                android:src="@drawable/mic"
+                android:scaleType="fitCenter"
+                android:background="?android:attr/selectableItemBackground"
+                android:padding="6dp"
+                android:contentDescription="Speech Trigger" />
+        </LinearLayout>
+
+        <!-- Second Dropdown Picker Bar -->
+        <Spinner
+            android:id="@+id/spinner2"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginBottom="24dp" />
+
+        <!-- HIDDEN EMOTION FIELD -->
+        <EditText
+            android:id="@+id/editEmotion"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:hint="Emotion"
+            android:inputType="text"
+            android:visibility="gone" />
+
+        <!-- Styled Action Save Button -->
+        <Button
+            android:id="@+id/postMemory"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:text="Save Memory"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="24dp" />
+
+        <!-- Log Display / Response Info Container -->
+        <TextView
+            android:id="@+id/textView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="100dp"
+            android:text="System Status Output Log..."
+            android:textColor="#666666"
+            android:textSize="14sp"
+            android:padding="8dp"
+            android:background="#EEEEEE" />
+
+        <Button
+            android:id="@+id/postFileButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Save Memory From File" />
+
+    </LinearLayout>
+</ScrollView>
