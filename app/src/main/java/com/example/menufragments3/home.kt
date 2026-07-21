@@ -241,7 +241,7 @@ class home : Fragment() {
                 val itemTopic = topic[topic.size - position - 1] // topic
                 val itemEmotion = emotion[emotion.size - position - 1] // emotion
 
-                val i = Intent(requireContext(), UserActivity::class.java)
+                val i = Intent(requireContext(), UserActivityH::class.java)
                 i.putExtra("name", itemDate)
                 i.putExtra("phone", itemNote)
                 i.putExtra("country", itemXtra)
@@ -521,7 +521,7 @@ class home : Fragment() {
                     // Read directly from the memory object instead of calculating array offsets
                     val clickedItem = currentList[position]
 
-                    val i = Intent(requireContext(), UserActivity::class.java).apply {
+                    val i = Intent(requireContext(), UserActivityH::class.java).apply {
                         putExtra("name", clickedItem.subject)
                         putExtra("phone", clickedItem.note)
                         putExtra("country", clickedItem.xtra)
