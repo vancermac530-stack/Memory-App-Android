@@ -1,6 +1,6 @@
 package com.example.menufragments3
 
-data class Memory (var titleImage: Int, var date: String, var topic: String, var subject: String, var note: String, var xtra: String, var emotion: String)
+data class Memory (var idRec: String, var titleImage: Int, var date: String, var topic: String, var subject: String, var note: String, var xtra: String, var emotion: String)
 
 // Memory class
 // var titleImage: Int, 1.

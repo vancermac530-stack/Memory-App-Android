@@ -43,6 +43,9 @@ class List : Fragment() {
 
     lateinit var topic: Array<String>
 
+    lateinit var idRec: Array<String>
+
+
     private lateinit var binding : ActivityMainBinding
 
     lateinit var date: Array<String>
@@ -128,6 +131,7 @@ class List : Fragment() {
                 val itemDate2 = date[date.size - position - 1] // date
                 val itemTopic = topic[topic.size - position - 1] // topic
                 val itemEmotion = emotion[emotion.size - position - 1] // emotion
+                val itemID = idRec[idRec.size - position - 1]  // id
 
                 val i = Intent(requireContext(), UserActivity::class.java)
                 i.putExtra("name", itemDate)
@@ -226,6 +230,8 @@ class List : Fragment() {
             var tempSubject = emptyArray<String>()
             var tempNews = emptyArray<String>()
 
+            var tempID = emptyArray<String>()
+
             var tempDate = emptyArray<String>()
             var tempNote = emptyArray<String>()
             var tempXtra = emptyArray<String>()
@@ -271,6 +277,8 @@ class List : Fragment() {
                 localImageId.add(drawableId)
 
 
+                tempID = tempID + obj.optString("id", "no ID")
+
                 tempSubject = tempSubject + obj.optString("subject", "No Subject")
                 tempNews = tempNews + obj.optString("note", "No Note")
 
@@ -287,6 +295,8 @@ class List : Fragment() {
                     subject = tempSubject
                     news = tempNews
                     //imageId = localImageId
+
+                    idRec = tempID
 
                     date = tempDate
                     note = tempNote
@@ -307,7 +317,7 @@ class List : Fragment() {
                     //for (i in 0 until finalLimit) { // read from top to bottom which is the latest
                     for (i in lastIndex downTo 0) {  // read the latest entry at the top
                         //val memoryItem = Memory(imageId[i], "2026-05-30", subject[i], subject[i], note[i], xtra[i], emotion[i])
-                        val memoryItem = Memory( imageId[i], date[i], topic[i], subject[i], note[i], xtra[i], emotion[i])
+                        val memoryItem = Memory( idRec[i], imageId[i], date[i], topic[i], subject[i], note[i], xtra[i], emotion[i])
                         memoryArrayList.add(memoryItem)
                     }
 
@@ -373,7 +383,7 @@ class List : Fragment() {
         )
 
         for (i in imageId.indices) {
-            val memoryItem = Memory(imageId[i], "2026-05-30", topic[i], subject[i], note[i], xtra[i], emotion[i])
+            val memoryItem = Memory(idRec[i],imageId[i], "2026-05-30", topic[i], subject[i], note[i], xtra[i], emotion[i])
             memoryArrayList.add(memoryItem)
         }
     }

@@ -54,6 +54,7 @@ class home : Fragment() {
 
     lateinit var topic: Array<String>  // topic
 
+    lateinit var idRec: Array<String>
 
     // Search View
     private lateinit var searchView: SearchView
@@ -241,6 +242,8 @@ class home : Fragment() {
                 val itemTopic = topic[topic.size - position - 1] // topic
                 val itemEmotion = emotion[emotion.size - position - 1] // emotion
 
+                val itemID = idRec[idRec.size - position - 1]  // id
+
                 val i = Intent(requireContext(), UserActivityH::class.java)
                 i.putExtra("name", itemDate)
                 i.putExtra("phone", itemNote)
@@ -250,6 +253,8 @@ class home : Fragment() {
                 i.putExtra("date", itemDate2)
                 i.putExtra("emotion", itemEmotion)
                 i.putExtra ("topic", itemTopic)
+
+                i.putExtra("id", itemID)
 
                 startActivity(i)
             }
@@ -353,6 +358,8 @@ class home : Fragment() {
 
                         val localImageId = arrayListOf<Int>()
 
+                        var tempID = emptyArray<String>()
+
                         var tempSubject = emptyArray<String>()
                         var tempNews = emptyArray<String>()
 
@@ -401,6 +408,7 @@ class home : Fragment() {
                             // Append the resource ID dynamically
                             localImageId.add(drawableId)
 
+                            tempID = tempID + obj.optString("id", "no ID")
 
                             tempSubject = tempSubject + obj.optString("subject", "No Subject")
                             tempNews = tempNews + obj.optString("note", "No Note")
@@ -416,6 +424,9 @@ class home : Fragment() {
 
                         activity?.runOnUiThread {
                             if (isAdded) {
+
+                                idRec = tempID
+
                                 subject = tempSubject
                                 news = tempNews
                                 //imageId = localImageId
@@ -438,7 +449,7 @@ class home : Fragment() {
                                // for (i in 0 until finalLimit) {  // reading from the start to end at bottom
                                     for (i in lastIndex downTo 0) { // would liike to read from latest on top
                                     //val memoryItem = Memory(imageId[i], "2026-05-30", subject[i], subject[i], note[i], xtra[i], emotion[i])
-                                        val memoryItem = Memory(imageId[i], date[i], topic[i], subject[i], note[i], xtra[i], emotion[i])
+                                        val memoryItem = Memory(idRec[i], imageId[i], date[i], topic[i], subject[i], note[i], xtra[i], emotion[i])
 
 
                                         memoryArrayList.add(memoryItem)
@@ -507,7 +518,7 @@ class home : Fragment() {
         )
 
         for (i in imageId.indices) {
-            val memory = Memory(imageId[i], "2026-05-30", topic[i], subject[i], note[i], xtra[i], emotion[i])
+            val memory = Memory(idRec[i], imageId[i], "2026-05-30", topic[i], subject[i], note[i], xtra[i], emotion[i])
             memoryArrayList.add(memory)
         }
     }
@@ -528,6 +539,7 @@ class home : Fragment() {
                         putExtra("date", clickedItem.date)
                         putExtra("emotion", clickedItem.emotion)
                         putExtra("topic", clickedItem.topic)
+                        putExtra("id", clickedItem.idRec)
                     }
                     startActivity(i)
                 }
